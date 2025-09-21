@@ -1,0 +1,447 @@
+// -----------------------------
+// Fichier JavaScript pour le site de dropshipping
+// -----------------------------
+
+// Exemple de gestion simple du panier (prototype)
+const cart = [];
+
+// Ajouter un produit au panier
+function addToCart(productName, price) {
+  const existingProduct = cart.find(p => p.name === productName);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    cart.push({ name: productName, price: price, quantity: 1 });
+  }
+  updateCartDisplay();
+}
+
+// Mettre à jour l'affichage du panier (console prototype)
+function updateCartDisplay() {
+  console.clear();
+  console.log('Panier actuel :');
+  let total = 0;
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    console.log(`${item.name} - ${item.quantity} x €${item.price.toFixed(2)} = €${itemTotal.toFixed(2)}`);
+    total += itemTotal;
+  });
+  console.log(`Total: €${total.toFixed(2)}`);
+}
+
+// Exemple d'ajout d'écouteurs sur les boutons Ajouter au panier
+document.querySelectorAll('.card button.cta').forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.card');
+    const name = card.querySelector('h3').textContent;
+    const priceText = card.querySelector('.meta').textContent.replace('€','');
+    const price = parseFloat(priceText);
+    addToCart(name, price);
+    alert(`${name} a été ajouté au panier !`);
+  });<!-- -----------------------------
+   PAGE: Index.html
+------------------------------ -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nom de la Boutique — Accueil</title>
+  <meta name="description" content="Boutique en ligne de [Nom de la Boutique] : produits tendance et promotions exclusives.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">[Boutique]</a>
+      <nav class="nav">
+        <a href="/products.html">Produits</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html" class="button">Contact</a>
+        <a href="/cart.html" class="button">Panier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Découvrez nos produits incontournables</h1>
+          <p>Livraison rapide, produits de qualité et offres exclusives chaque semaine.</p>
+          <div class="cta-row">
+            <a href="/products.html" class="cta">Voir les produits</a>
+            <a href="#newsletter" class="cta ghost">S'inscrire à la newsletter</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="/assets/hero-product.jpg" alt="Produit vedette" style="width:100%; border-radius:12px;">
+        </div>
+      </div>
+    </section>
+
+    <section class="container grid-preview">
+      <h2>Produits populaires</h2>
+      <div class="grid">
+        <article class="card">
+          <a href="/products.html#product1">
+            <img src="/assets/product1.jpg" alt="Produit 1">
+            <h3>Produit 1</h3>
+          </a>
+          <p class="meta">€29.99</p>
+          <button class="cta">Ajouter au panier</button>
+        </article>
+
+        <article class="card">
+          <a href="/products.html#product2">
+            <img src="/assets/product2.jpg" alt="Produit 2">
+            <h3>Produit 2</h3>
+          </a>
+          <p class="meta">€49.99</p>
+          <button class="cta">Ajouter au panier</button>
+        </article>
+
+        <article class="card">
+          <a href="/products.html#product3">
+            <img src="/assets/product3.jpg" alt="Produit 3">
+            <h3>Produit 3</h3>
+          </a>
+          <p class="meta">€19.99</p>
+          <button class="cta">Ajouter au panier</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="newsletter" class="container newsletter">
+      <h2>Recevez nos offres exclusives</h2>
+      <p>Inscrivez-vous à notre newsletter et ne manquez aucune promotion.</p>
+      <form class="newsletter-form" action="#" method="post" onsubmit="alert('Formulaire de démo'); return false;">
+        <input type="email" name="email" placeholder="Votre e‑mail" required>
+        <button type="submit">S'abonner</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-block">
+        <a class="brand" href="/index.html">[Boutique]</a>
+        <p>© 2025 [Boutique]. Tous droits réservés.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/about.html">À propos</a>
+        <a href="/privacy.html">Politique de confidentialité</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+<!-- -----------------------------
+   PAGE: Products.html
+------------------------------ -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produits — [Boutique]</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">[Boutique]</a>
+      <nav class="nav">
+        <a href="/products.html">Produits</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html" class="button">Contact</a>
+        <a href="/cart.html" class="button">Panier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Nos produits</h1>
+    <div class="grid">
+      <article id="product1" class="card">
+        <img src="/assets/product1.jpg" alt="Produit 1">
+        <h3>Produit 1</h3>
+        <p class="meta">€29.99</p>
+        <button class="cta">Ajouter au panier</button>
+      </article>
+
+      <article id="product2" class="card">
+        <img src="/assets/product2.jpg" alt="Produit 2">
+        <h3>Produit 2</h3>
+        <p class="meta">€49.99</p>
+        <button class="cta">Ajouter au panier</button>
+      </article>
+
+      <article id="product3" class="card">
+        <img src="/assets/product3.jpg" alt="Produit 3">
+        <h3>Produit 3</h3>
+        <p class="meta">€19.99</p>
+        <button class="cta">Ajouter au panier</button>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-block">
+        <a class="brand" href="/index.html">[Boutique]</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+<!-- -----------------------------
+   PAGE: Cart.html
+------------------------------ -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier — [Boutique]</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">[Boutique]</a>
+      <nav class="nav">
+        <a href="/products.html">Produits</a>
+        <a href="/about.html">À propos</a>
+        <a href="/contact.html" class="button">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Votre panier</h1>
+    <p>Les articles sélectionnés apparaissent ici. Cette version est un prototype, connectez un système de paiement pour la production.</p>
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix</th>
+          <th>Quantité</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Produit 1</td>
+          <td>€29.99</td>
+          <td>1</td>
+          <td>€29.99</td>
+        </tr>
+        <tr>
+          <td>Produit 2</td>
+          <td>€49.99</td>
+          <td>2</td>
+          <td>€99.98</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="text-align:right; font-weight:bold;">Total panier : €129.97</p>
+    <button class="cta">Passer à la caisse</button>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-block">
+        <a class="brand" href="/index.html">[Boutique]</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+});
+/* -----------------------------
+   Fichier CSS pour le site de dropshipping
+------------------------------ */
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.site-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 1rem 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: #333;
+}
+
+.nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #333;
+}
+
+.nav a.button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+}
+
+.nav a.button:hover {
+  background-color: #0056b3;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 0;
+}
+
+.hero-copy h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-copy p {
+  margin-bottom: 1.5rem;
+}
+
+.cta-row a {
+  margin-right: 1rem;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.cta-row a.cta {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.cta-row a.ghost {
+  background-color: transparent;
+  border: 2px solid #007bff;
+  color: #007bff;
+}
+
+.grid-preview .grid,
+.grid {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 1rem;
+  flex: 1 1 calc(33% - 1rem);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.card h3 {
+  margin: 0.5rem 0;
+}
+
+.card .meta {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.card button.cta {
+  background-color: #28a745;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.card button.cta:hover {
+  background-color: #218838;
+}
+
+.newsletter {
+  background-color: #fff;
+  padding: 2rem;
+  margin: 2rem 0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.newsletter-form input[type="email"] {
+  padding: 0.5rem;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 0.5rem;
+}
+
+.newsletter-form button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.newsletter-form button:hover {
+  background-color: #0056b3;
+}
+
+.site-footer {
+  background-color: #fff;
+  border-top: 1px solid #e5e5e5;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #333;
+}
